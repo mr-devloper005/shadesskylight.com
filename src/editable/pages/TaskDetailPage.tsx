@@ -149,20 +149,10 @@ const reviewsOf = (post: SitePost) => {
 }
 
 function DetailMeta({ post, category, center = false }: { post: SitePost; category?: string; center?: boolean }) {
-  const rating = ratingOf(post)
-  const filled = Math.round(rating)
   return (
     <div className={`mt-4 flex flex-wrap items-center gap-x-3 gap-y-1.5 ${center ? 'justify-center' : ''}`}>
-      <span className="inline-flex items-center gap-[3px]">
-        {[0, 1, 2, 3, 4].map((i) => (
-          <Star key={i} className={`h-[18px] w-[18px] ${i < filled ? 'fill-[var(--tk-accent)] text-[var(--tk-accent)]' : 'fill-[var(--tk-line)] text-[var(--tk-line)]'}`} />
-        ))}
-      </span>
-      <span className="text-sm font-semibold text-[var(--tk-text)]">{rating.toFixed(1)}</span>
-      <span className="text-sm text-[var(--tk-muted)]">{reviewsOf(post)} reviews</span>
       {category ? (
         <>
-          <span className="h-1 w-1 rounded-full bg-[var(--tk-muted)] opacity-50" />
           <span className="text-sm text-[var(--tk-muted)]">{category}</span>
         </>
       ) : null}
@@ -411,13 +401,6 @@ function ListingDetail({ post, related }: { post: SitePost; related: SitePost[] 
               </div>
               <h1 className="editable-display mt-3 text-3xl font-semibold leading-[1.04] tracking-[-0.02em] sm:text-4xl lg:text-5xl">{post.title}</h1>
               <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1.5">
-                <span className="inline-flex items-center gap-1.5">
-                  {[0, 1, 2, 3, 4].map((i) => (
-                    <Star key={i} className={`h-4 w-4 ${i < Math.round(rating) ? 'fill-amber-400 text-amber-400' : 'fill-[var(--tk-line)] text-[var(--tk-line)]'}`} />
-                  ))}
-                  <span className="ml-1 text-sm font-bold">{rating.toFixed(1)}</span>
-                  <span className="text-sm text-[var(--tk-muted)]">({reviews} reviews)</span>
-                </span>
                 {address ? (
                   <span className="inline-flex items-center gap-1.5 text-sm text-[var(--tk-muted)]"><MapPin className="h-3.5 w-3.5 text-[var(--tk-accent)]" /> {address}</span>
                 ) : null}
